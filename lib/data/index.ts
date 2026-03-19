@@ -9,4 +9,5 @@ export {
   getFeatured,
   getFeaturedCats,
   getWorldRegions,
+  resolveCatImageUrl,
 } from "./cats";

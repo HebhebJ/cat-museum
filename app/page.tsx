@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { PageShell } from "@/components/layout/PageShell";
 import { Section } from "@/components/layout/Section";
-import { getAllCats, getFeaturedCats, getWorldRegions } from "@/lib/data";
+import { getAllCats, getFeaturedCats, getWorldRegions, resolveCatImageUrl } from "@/lib/data";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -97,7 +97,16 @@ export default function Home() {
           </div>
           <div className="museum-grid md:grid-cols-3">
             {featuredCats.map((cat) => (
-              <article key={cat.slug} className="museum-card flex h-full flex-col p-6">
+              <article key={cat.slug} className="museum-card flex h-full flex-col overflow-hidden">
+                <div
+                  className="h-48 border-b border-[color:var(--line)] bg-cover bg-center"
+                  style={{
+                    backgroundImage: `linear-gradient(180deg, rgba(21,15,11,0.15), rgba(21,15,11,0.55)), url(${resolveCatImageUrl(cat.heroImage, cat.slug)})`,
+                  }}
+                  role="img"
+                  aria-label={`${cat.name} portrait`}
+                />
+                <div className="p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--accent-strong)]">
                   {cat.exhibitionLabel} · {cat.countryOrOrigin}
                 </p>
@@ -120,6 +129,7 @@ export default function Home() {
                   <Link href="/exhibits" className="inline-flex w-fit text-sm font-semibold text-[color:var(--accent-strong)]">
                     Enter exhibits →
                   </Link>
+                </div>
                 </div>
               </article>
             ))}

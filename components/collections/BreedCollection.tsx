@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 import type { CatEntry, WorldRegion } from "@/lib/data";
+import { resolveCatImageUrl } from "@/lib/data";
 
 type BreedCollectionProps = {
   cats: CatEntry[];
@@ -129,12 +130,12 @@ export function BreedCollection({ cats, regions, temperaments }: BreedCollection
           {filteredCats.map((cat) => (
             <article key={cat.slug} className="museum-card flex h-full flex-col overflow-hidden">
               <div
-                aria-hidden="true"
-                className="min-h-44 border-b border-[color:var(--line)] px-6 py-6"
+                className="min-h-52 border-b border-[color:var(--line)] bg-cover bg-center px-6 py-6"
                 style={{
-                  background:
-                    "radial-gradient(circle at top left, rgba(240,220,195,0.72), transparent 46%), linear-gradient(160deg, rgba(36,29,24,0.96), rgba(78,56,40,0.92))",
+                  backgroundImage: `linear-gradient(180deg, rgba(27,20,15,0.35), rgba(27,20,15,0.78)), url(${resolveCatImageUrl(cat.heroImage, cat.slug)})`,
                 }}
+                role="img"
+                aria-label={`${cat.name} portrait`}
               >
                 <div className="flex h-full flex-col justify-between gap-6 text-[color:#f6eee4]">
                   <div className="flex items-start justify-between gap-4">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { RegionHighlight } from "@/lib/data";
+import { resolveCatImageUrl } from "@/lib/data";
 
 const regionPalettes = [
   {
@@ -97,6 +98,14 @@ export function RegionGallery({ regions }: RegionGalleryProps) {
                       href={`/cats/${cat.slug}`}
                       className="group rounded-[1.6rem] border border-white/10 bg-white/6 p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-white/10 focus-visible:bg-white/10"
                     >
+                      <div
+                        className="mb-4 h-28 w-full overflow-hidden rounded-xl border border-white/10 bg-cover bg-center"
+                        style={{
+                          backgroundImage: `linear-gradient(180deg, rgba(20,16,12,0.15), rgba(20,16,12,0.55)), url(${resolveCatImageUrl(cat.heroImage, cat.slug)})`,
+                        }}
+                        role="img"
+                        aria-label={`${cat.name} portrait`}
+                      />
                       <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: palette.accent }}>
                         {cat.countryOrOrigin}
                       </p>

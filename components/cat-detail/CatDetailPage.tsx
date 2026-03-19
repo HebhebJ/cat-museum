@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { CatEntry } from "@/lib/data";
+import { resolveCatImageUrl } from "@/lib/data";
 
 type CatDetailPageProps = {
   cat: CatEntry;
@@ -78,6 +79,15 @@ export function CatDetailPage({ cat, relatedCats }: CatDetailPageProps) {
                   {cat.name}
                 </h1>
                 <p className="max-w-2xl text-base leading-8 text-[color:#efe4d6]">{cat.summary}</p>
+              </div>
+
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/15 bg-black/20">
+                <img
+                  src={resolveCatImageUrl(cat.heroImage, cat.slug)}
+                  alt={`${cat.name} portrait`}
+                  className="h-64 w-full object-cover"
+                  loading="lazy"
+                />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">

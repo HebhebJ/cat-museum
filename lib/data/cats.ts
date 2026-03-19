@@ -380,3 +380,21 @@ export function getWorldRegions(): RegionHighlight[] {
     }))
     .filter((region) => region.featuredCats.length > 0);
 }
+
+const DEFAULT_IMAGE_FALLBACK = "https://source.unsplash.com/1200x900/?cat,portrait";
+
+export function resolveCatImageUrl(imagePath: string | undefined, seed: string): string {
+  if (!imagePath) {
+    return `${DEFAULT_IMAGE_FALLBACK}&sig=${encodeURIComponent(seed)}`;
+  }
+
+  if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    return imagePath;
+  }
+
+  if (imagePath.startsWith("/images/")) {
+    return `https://source.unsplash.com/1200x900/?cat,${encodeURIComponent(seed)}`;
+  }
+
+  return imagePath;
+}

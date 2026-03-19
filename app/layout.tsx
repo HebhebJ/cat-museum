@@ -37,7 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <div className="min-h-screen">
           <SiteHeader />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" className="flex-1 pt-24 sm:pt-28">
             {children}
           </main>
           <SiteFooter />

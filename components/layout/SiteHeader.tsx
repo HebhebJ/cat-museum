@@ -7,7 +7,7 @@ import { PageShell } from "./PageShell";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-[color:var(--line)] bg-[rgba(245,241,232,0.82)] backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[color:var(--line)] bg-[rgba(245,241,232,0.9)] pt-[env(safe-area-inset-top)] backdrop-blur-xl">
       <PageShell className="relative flex items-center justify-between gap-4 py-4">
         <Link href="/" className="flex items-center gap-3 rounded-full pr-4 transition hover:opacity-90">
           <span className="flex size-11 items-center justify-center rounded-full bg-[color:var(--surface-ink)] text-sm font-semibold tracking-[0.2em] text-[color:var(--surface-strong)]">
